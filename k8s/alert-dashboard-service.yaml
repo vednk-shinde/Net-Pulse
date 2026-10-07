@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alert-dashboard-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: alert-dashboard-service
+  template:
+    metadata:
+      labels:
+        app: alert-dashboard-service
+    spec:
+      containers:
+        - name: alert-dashboard-service
+          image: netpulse/alert-dashboard-service:latest
+          ports:
+            - containerPort: 8083
+          envFrom:
+            - configMapRef:
+                name: netpulse-config
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8083
+            initialDelaySeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8083
+            initialDelaySeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: alert-dashboard-service
+spec:
+  type: LoadBalancer
+  selector:
+    app: alert-dashboard-service
+  ports:
+    - port: 8083
+      targetPort: 8083

@@ -1,0 +1,37 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: ingestion-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ingestion-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.netpulse.ingestion.model"
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+grpc:
+  client:
+    anomaly-detection-service:
+      address: static://${ANOMALY_SERVICE_HOST:localhost}:${ANOMALY_SERVICE_GRPC_PORT:9091}
+      negotiation-type: plaintext
+
+netpulse:
+  kafka:
+    topics:
+      device-metrics: device-metrics
+  simulator:
+    interval-ms: 2000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

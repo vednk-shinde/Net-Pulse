@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: netpulse-config
+data:
+  KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+  REDIS_HOST: "redis"
+  DB_HOST: "postgres"
+  DB_NAME: "netpulse"
+  DB_USER: "netpulse"
+  DB_PASSWORD: "netpulse"
+  ANOMALY_SERVICE_HOST: "anomaly-detection-service"
+  ANOMALY_SERVICE_GRPC_PORT: "9091"
